@@ -16,6 +16,7 @@
 
 import test from 'tape';
 import * as h3 from '../lib/h3core';
+import C from '../out/libh3';
 import {
     E_FAILED,
     E_DOMAIN,
@@ -95,6 +96,44 @@ function makePolygon(numVerts, radius = 1) {
     }
     return polygon;
 }
+
+// Run these before tests that allocate much larger buffers so growth of the
+// native allocator's program break cannot be hidden by their free space.
+const memoryTestPolygon = [
+    [81.40958408099797, -69.36251770199354],
+    [81.40958408099797, -69.36043436899354],
+    [81.41166741399798, -69.36043436899354],
+    [81.41166741399798, -69.36251770199354]
+];
+
+test('polygonToCells - releases polygon memory (#168)', assert => {
+    assert.deepEqual(h3.polygonToCells(memoryTestPolygon, 4), [], 'got no cells back');
+    const programBreak = C._sbrk(0);
+    for (let i = 0; i < 128; i++) {
+        assert.deepEqual(h3.polygonToCells(memoryTestPolygon, 4), [], 'got no cells back');
+    }
+    assert.equal(C._sbrk(0), programBreak, 'repeated calls reuse the freed native memory');
+    assert.end();
+});
+
+test('polygonToCellsExperimental - releases polygon memory (#168)', assert => {
+    const flags = h3.POLYGON_TO_CELLS_FLAGS.containmentCenter;
+    assert.deepEqual(
+        h3.polygonToCellsExperimental(memoryTestPolygon, 4, flags),
+        [],
+        'got no cells back'
+    );
+    const programBreak = C._sbrk(0);
+    for (let i = 0; i < 128; i++) {
+        assert.deepEqual(
+            h3.polygonToCellsExperimental(memoryTestPolygon, 4, flags),
+            [],
+            'got no cells back'
+        );
+    }
+    assert.equal(C._sbrk(0), programBreak, 'repeated calls reuse the freed native memory');
+    assert.end();
+});
 
 test('isValidCell', assert => {
     assert.ok(h3.isValidCell('85283473fffffff'), 'H3 index is considered an index');
