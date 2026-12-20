@@ -17,7 +17,7 @@
 import test from 'tape';
 import {H3LibraryError, JSBindingError, E_FAILED, E_UNKNOWN_UNIT} from '../lib/errors';
 
-test('H3LibraryError', assert => {
+test('H3LibraryError', (assert) => {
     const err = H3LibraryError(E_FAILED);
     assert.ok(err instanceof Error, 'got Error');
     assert.equal(err.code, E_FAILED, 'got expected code');
@@ -25,7 +25,7 @@ test('H3LibraryError', assert => {
     assert.end();
 });
 
-test('H3LibraryError - value', assert => {
+test('H3LibraryError - value', (assert) => {
     const err = H3LibraryError(E_FAILED, 42);
     assert.ok(err instanceof Error, 'got Error');
     assert.equal(err.code, E_FAILED, 'got expected code');
@@ -33,7 +33,7 @@ test('H3LibraryError - value', assert => {
     assert.end();
 });
 
-test('H3LibraryError - unknown code', assert => {
+test('H3LibraryError - unknown code', (assert) => {
     const err = H3LibraryError('spam');
     assert.ok(err instanceof Error, 'got Error');
     assert.equal(err.code, 'spam', 'got expected code');
@@ -41,7 +41,7 @@ test('H3LibraryError - unknown code', assert => {
     assert.end();
 });
 
-test('JSBindingError', assert => {
+test('JSBindingError', (assert) => {
     const err = JSBindingError(E_UNKNOWN_UNIT);
     assert.ok(err instanceof Error, 'got Error');
     assert.equal(err.code, E_UNKNOWN_UNIT, 'got expected code');
@@ -49,7 +49,7 @@ test('JSBindingError', assert => {
     assert.end();
 });
 
-test('JSBindingError - value', assert => {
+test('JSBindingError - value', (assert) => {
     const err = JSBindingError(E_UNKNOWN_UNIT, 42);
     assert.ok(err instanceof Error, 'got Error');
     assert.equal(err.code, E_UNKNOWN_UNIT, 'got expected code');
@@ -57,7 +57,7 @@ test('JSBindingError - value', assert => {
     assert.end();
 });
 
-test('JSBindingError - unknown code', assert => {
+test('JSBindingError - unknown code', (assert) => {
     const err = JSBindingError('spam');
     assert.ok(err instanceof Error, 'got Error');
     assert.equal(err.code, 'spam', 'got expected code');
