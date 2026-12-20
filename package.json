@@ -76,7 +76,7 @@
     "budo": "^11.5.0",
     "eslint": "^10.17.0",
     "faucet": "0.0.1",
-    "jsdoc": "^3.6.6",
+    "jsdoc": "^4.0.5",
     "jsdoc-to-markdown": "^6.0.1",
     "microbundle": "^0.11.0",
     "nyc": "^18.0.0",
