@@ -1244,6 +1244,136 @@
     estree-walker "^2.0.1"
     picomatch "^2.2.2"
 
+"@rollup/rollup-android-arm-eabi@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-5.0.2.tgz#dfa4e92d3cb8056906ee147fe7271d60d55e0cf4"
+  integrity sha512-FiC4GJzL2Z1koAyyYVZIWNVqT+rb53Dh4qVJEwPt1lub4ZWqSQ2ZG0E13ut51gjtmYRXcX3l42pPVPI19l0jwg==
+
+"@rollup/rollup-android-arm64@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-android-arm64/-/rollup-android-arm64-5.0.2.tgz#1ee771841cb99a2ca0881066ad4473c1fd92932c"
+  integrity sha512-fikcyw7RFS6FQmU3ccDgImFpQAo47mhs5See3B3jU/7q95XoykZKHF1cZpp/aR/uK6qAU4Br/xNNYy8q2Cunrg==
+
+"@rollup/rollup-android-x64@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-android-x64/-/rollup-android-x64-5.0.2.tgz#90a7332758de5704a6bfb0d4ba0c71ac7f581363"
+  integrity sha512-uU6HKYOrOOP7Zx94SFSLGZyhPMpb9S6LQ/tqPqB/7UTOMToguo9niW6cgbKYr1eopz+eFQZPq5eAPrmqpsVtNA==
+
+"@rollup/rollup-darwin-arm64@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-darwin-arm64/-/rollup-darwin-arm64-5.0.2.tgz#83cbe0e9a18d62523c0ab2a286bd975e2f27d6dc"
+  integrity sha512-gtGnbx+VSPViZNtwbgq7fbhucuu7xXiZvYzc7vhfG+Djn0JXCcWta1vsEARpHycQYgyk7PsuaVsp4VJbsRi1Qw==
+
+"@rollup/rollup-darwin-x64@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-darwin-x64/-/rollup-darwin-x64-5.0.2.tgz#fab7633af2fd150fbe852b2382a1f8a2d786e6d0"
+  integrity sha512-vFZMgN3+OJt5QfhNWLMQdCk3zNd2qlQ/oAq/IdTT4Zbdh4nBUos2UZxPyzlSthchulMUD64wua2dMNARJQNgZg==
+
+"@rollup/rollup-freebsd-arm64@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-freebsd-arm64/-/rollup-freebsd-arm64-5.0.2.tgz#b3885e8e81db82962be0d4bcd4a38e76ea5c6ed6"
+  integrity sha512-kvQvgGpZ/OWrJdWdFi17OhqZ5Du/iD08m/fREVbVQKAHOvSMd+YBZYKmpycOgRAQO4L7hAxfy/j3jkYs655pww==
+
+"@rollup/rollup-freebsd-x64@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-freebsd-x64/-/rollup-freebsd-x64-5.0.2.tgz#e88e74bd56eb76d076ae480cb9acb7d70d3e28a6"
+  integrity sha512-FXQAynLuFToRDrxSbZbGFOR4n+bKSVaGEZ6vTwW01JzfjoxucECODtyGihraSvLXM0JA+Fkd+TTaLbgi1FifnA==
+
+"@rollup/rollup-linux-arm-gnueabihf@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-arm-gnueabihf/-/rollup-linux-arm-gnueabihf-5.0.2.tgz#4b263f9f021513cc1b7df081b27715c79b87739b"
+  integrity sha512-SEG5gDdWBqRnToDdQH3kmyOdcan+ktqf07SLbx9tNp+TadEQ4qVLulm2KQAvwsfK495rWh+XrZsdRAP0tCBYgQ==
+
+"@rollup/rollup-linux-arm-musleabihf@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-arm-musleabihf/-/rollup-linux-arm-musleabihf-5.0.2.tgz#15ed27f76f245ef7c6879cc39a62df44fe14466b"
+  integrity sha512-ouRB2gleSyyQnViDmtLyVRtzODQtWvbM+rcCNtFCYFBNpV/z19iMtBxw1lyiq4LT3X2Oyko4FFnVLG2mqp/Tfg==
+
+"@rollup/rollup-linux-arm64-gnu@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-arm64-gnu/-/rollup-linux-arm64-gnu-5.0.2.tgz#f9c29cd873e6aef647616e799de1fc98bc2cb1ce"
+  integrity sha512-CWDCHNgvbih9wo6al02mVtUpziuGqlyZ8RTIF4dAp0UTHub4xStkVd9pTudNXZQHvedLSuQg39oZtLefXAMWkw==
+
+"@rollup/rollup-linux-arm64-musl@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-arm64-musl/-/rollup-linux-arm64-musl-5.0.2.tgz#0ee828910731531bd16b289d4ac7e10537c43ae5"
+  integrity sha512-nUzqUM1TRt7R0bKj4Eun7rI/2YJyy2K/DBbSMUZfLml5vbV0a5Yei91R5l9tshOKNiEOqJjkjNbI+XIOM8bVPw==
+
+"@rollup/rollup-linux-loong64-gnu@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-loong64-gnu/-/rollup-linux-loong64-gnu-5.0.2.tgz#89e1812c8be321a4a823c695e785559ef7f76bf8"
+  integrity sha512-eAxiXDBYoiXJJn8YhjLwAMWRIGPF6h1/Jm6v90d6rvUpSAx2RbCbGDuIf16kcs9uf2BFVjLjXoanyB4nJ67dgw==
+
+"@rollup/rollup-linux-loong64-musl@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-loong64-musl/-/rollup-linux-loong64-musl-5.0.2.tgz#e14fbf1a36304d2253940ccf4656da70ad974640"
+  integrity sha512-rGxHQ9ypzSFzwFTmbCZRrNWbaTOJdnCAbrj+PMYDw6NLpAFjViZpcriRdaeB+a0RaUpDdpNkm5oAwf9QXYIUug==
+
+"@rollup/rollup-linux-ppc64-gnu@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-ppc64-gnu/-/rollup-linux-ppc64-gnu-5.0.2.tgz#74bc8e4749b9b6739b1ff4a97a7304fdfc71d7f0"
+  integrity sha512-sqKrmbHy+ZKLrqT9tjBss88mQzACszXAcHS07bTKfY6Bd6E9aXHNfgIoS5ytypjkOnPDkRxEPksPX5GT7Oj/kA==
+
+"@rollup/rollup-linux-ppc64-musl@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-ppc64-musl/-/rollup-linux-ppc64-musl-5.0.2.tgz#b9b9d83f98ce43cd2d7f01f9c8e9c26e4cf8bdc6"
+  integrity sha512-mBINChKoo2vOBDbBbbRL/LDvvQWpvBSLthsw3+kVutlo962ROXheunTXMq0ucwG0/ckR6qWVtkpj7qnQLXVNNw==
+
+"@rollup/rollup-linux-riscv64-gnu@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-riscv64-gnu/-/rollup-linux-riscv64-gnu-5.0.2.tgz#4b485d5f2511b9a3c1779e9c1e154a953550474a"
+  integrity sha512-FO87zQq8v80llJsSPb743YSYrjM53qHtbQQCBKuHvQ33kZ/PdZQp4ZqBRZeX1nTozlFLbP6Nzh2CIEsISAKE1Q==
+
+"@rollup/rollup-linux-riscv64-musl@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-riscv64-musl/-/rollup-linux-riscv64-musl-5.0.2.tgz#7523c042e83f58aaa4cb6f0f4fc14f0c43d4ff37"
+  integrity sha512-+5ZRJzmRpLbsC6XL7j1t1aiYJAXgyvyUeGgKuO7ZqaDGPnZunXX48vgeIViO0IKm+Vi02iqUc/Lj+QHjo/EWYw==
+
+"@rollup/rollup-linux-s390x-gnu@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-s390x-gnu/-/rollup-linux-s390x-gnu-5.0.2.tgz#3ec6fbd96a6bbf3768ee49bf7338b7c89c1bd677"
+  integrity sha512-QM4ots1vddPoSCQjYB+QhA1quvi6R7Op30UJ6vIpPV5OPUOd4Eh8gopbfS8qGcJZ80RaRjncHs5Ys3YWDFlz/g==
+
+"@rollup/rollup-linux-x64-gnu@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-x64-gnu/-/rollup-linux-x64-gnu-5.0.2.tgz#26254d6a246ddf9d38dcfa84f029d35a30205168"
+  integrity sha512-IixmpiqkVrcnRmykMak3NJOCqSxgoQCNJVeXHIQAy5D35wQgWT8k6lManY2KMbb50wDg3AddUdV2ZVLXSdVE+w==
+
+"@rollup/rollup-linux-x64-musl@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-linux-x64-musl/-/rollup-linux-x64-musl-5.0.2.tgz#ef87aca8b24c1fee0b92686812d9c0acf436a6d6"
+  integrity sha512-upukUVYUL4fd+A7gb+2oKkvXNu+fE9NmRPHefMIqi4jKQHgPamA6orgyv8aTn6vvoPqFJxkjlh3GhHxG3GVsQg==
+
+"@rollup/rollup-openbsd-x64@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-openbsd-x64/-/rollup-openbsd-x64-5.0.2.tgz#e33d79d42862ed5d4cbe0ee657dc9041a8e39761"
+  integrity sha512-Sr+7UzZkuO4k1UVnSFzPBGH6M5fdJHz4eJYvm/ri9ICltswwK/KCV5e0AeMQ8IR836A878uYztKMa/lwvLWgmA==
+
+"@rollup/rollup-openharmony-arm64@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-openharmony-arm64/-/rollup-openharmony-arm64-5.0.2.tgz#73ee5f7c05412c711667d95dd41d1f5d34612e4a"
+  integrity sha512-fTL7KzsdiJ5kihpHMCd2snpwAXR/OiBhBzk8vNfZnAaabFsjv2vEe7Wn2xrv8mPt7BxP7REhr68AeUv+NjvujA==
+
+"@rollup/rollup-win32-arm64-msvc@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-arm64-msvc/-/rollup-win32-arm64-msvc-5.0.2.tgz#45284b162d3c43a66ae8efd78e855c2fcb8d7e25"
+  integrity sha512-f90fI7laZPpshuFdRJo6vFWTIfQ8Uy05s2Bne+YESiUaliC5sIblGxcljJo1lMQwdtSeGPYF5g2kzKVqZrqABw==
+
+"@rollup/rollup-win32-ia32-msvc@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-ia32-msvc/-/rollup-win32-ia32-msvc-5.0.2.tgz#45ff412580c82b09cc29e9c9801db72a3191ae7b"
+  integrity sha512-+UCybO9pj4+DCcffRyOXKLYQJRyFoBZTAhXPQ3gB3fBKW1t8bTM6h3EyhJPjlvDeW8N473YUI0iGXoBelDl5ng==
+
+"@rollup/rollup-win32-x64-gnu@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-gnu/-/rollup-win32-x64-gnu-5.0.2.tgz#e93ebfeadf2f62afa9e7f3a77e1f57c9144fcb05"
+  integrity sha512-OleKH2vNmPtozxFtQGPepom9pEnp9pkbEbjI0q3PIhXHiOBYiU+EBBAJfacJLIXo/Y4BOU3X7rVTCPTqgr1IOQ==
+
+"@rollup/rollup-win32-x64-msvc@5.0.2":
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/@rollup/rollup-win32-x64-msvc/-/rollup-win32-x64-msvc-5.0.2.tgz#95991bcc67dfe9377ba41c02dc6b3a49ff9ef5b8"
+  integrity sha512-ys50K4VyCAgsl7wfAJY7Br/LDuo12KNZUsXcoIBISdeRBaiOddBKukW3EP26t2gB5Dws0NtBBvXTlvESY7nstw==
+
 "@surma/rollup-plugin-off-main-thread@^2.2.2":
   version "2.2.3"
   resolved "https://registry.yarnpkg.com/@surma/rollup-plugin-off-main-thread/-/rollup-plugin-off-main-thread-2.2.3.tgz#ee34985952ca21558ab0d952f00298ad2190c053"
@@ -6102,12 +6232,44 @@ rollup-pluginutils@^2.8.2:
   dependencies:
     estree-walker "^0.6.1"
 
-rollup@^2.35.1, rollup@^2.79.2:
+rollup@^2.35.1:
   version "2.80.0"
   resolved "https://registry.yarnpkg.com/rollup/-/rollup-2.80.0.tgz#a82efc15b748e986a7c76f0f771221b1fa108a2c"
   integrity sha512-cIFJOD1DESzpjOBl763Kp1AH7UE/0fcdHe6rZXUdQ9c50uvgigvW97u3IcSeBwOkgqL/PXPBktBCh0KEu5L8XQ==
   optionalDependencies:
     fsevents "~2.3.2"
+
+rollup@^5.0.2:
+  version "5.0.2"
+  resolved "https://registry.yarnpkg.com/rollup/-/rollup-5.0.2.tgz#3362cc0cef572f22d42fed74f0863cfc0a07bc59"
+  integrity sha512-n1zwakLed9Cpk/Kh0htFczn95oUzbASrC35QwnJ/EANTIdOGWgpLneypCg2REpxnxmOhTkLNc/+NwlOfexcvVw==
+  optionalDependencies:
+    "@rollup/rollup-android-arm-eabi" "5.0.2"
+    "@rollup/rollup-android-arm64" "5.0.2"
+    "@rollup/rollup-android-x64" "5.0.2"
+    "@rollup/rollup-darwin-arm64" "5.0.2"
+    "@rollup/rollup-darwin-x64" "5.0.2"
+    "@rollup/rollup-freebsd-arm64" "5.0.2"
+    "@rollup/rollup-freebsd-x64" "5.0.2"
+    "@rollup/rollup-linux-arm-gnueabihf" "5.0.2"
+    "@rollup/rollup-linux-arm-musleabihf" "5.0.2"
+    "@rollup/rollup-linux-arm64-gnu" "5.0.2"
+    "@rollup/rollup-linux-arm64-musl" "5.0.2"
+    "@rollup/rollup-linux-loong64-gnu" "5.0.2"
+    "@rollup/rollup-linux-loong64-musl" "5.0.2"
+    "@rollup/rollup-linux-ppc64-gnu" "5.0.2"
+    "@rollup/rollup-linux-ppc64-musl" "5.0.2"
+    "@rollup/rollup-linux-riscv64-gnu" "5.0.2"
+    "@rollup/rollup-linux-riscv64-musl" "5.0.2"
+    "@rollup/rollup-linux-s390x-gnu" "5.0.2"
+    "@rollup/rollup-linux-x64-gnu" "5.0.2"
+    "@rollup/rollup-linux-x64-musl" "5.0.2"
+    "@rollup/rollup-openbsd-x64" "5.0.2"
+    "@rollup/rollup-openharmony-arm64" "5.0.2"
+    "@rollup/rollup-win32-arm64-msvc" "5.0.2"
+    "@rollup/rollup-win32-ia32-msvc" "5.0.2"
+    "@rollup/rollup-win32-x64-gnu" "5.0.2"
+    "@rollup/rollup-win32-x64-msvc" "5.0.2"
 
 run-parallel@^1.1.9:
   version "1.2.0"
