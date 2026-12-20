@@ -12,3 +12,4 @@ cmake/
 doc-files/
 scripts/
 out/
+eslint.config.mjs
