@@ -60,7 +60,7 @@ function assertLoop(assert, loop, expected, isGeoJSON) {
     }
     // Find the start index
     const index = loop.findIndex(
-        vertex => toLowPrecision(vertex).join(',') === toLowPrecision(expected[0]).join(',')
+        (vertex) => toLowPrecision(vertex).join(',') === toLowPrecision(expected[0]).join(',')
     );
     assert.ok(index >= 0, 'Found start index in loop');
     // Wrap the loop to the right start index
@@ -106,7 +106,7 @@ const memoryTestPolygon = [
     [81.41166741399798, -69.36251770199354]
 ];
 
-test('polygonToCells - releases polygon memory (#168)', assert => {
+test('polygonToCells - releases polygon memory (#168)', (assert) => {
     assert.deepEqual(h3.polygonToCells(memoryTestPolygon, 4), [], 'got no cells back');
     const programBreak = C._sbrk(0);
     for (let i = 0; i < 128; i++) {
@@ -116,7 +116,7 @@ test('polygonToCells - releases polygon memory (#168)', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - releases polygon memory (#168)', assert => {
+test('polygonToCellsExperimental - releases polygon memory (#168)', (assert) => {
     const flags = h3.POLYGON_TO_CELLS_FLAGS.containmentCenter;
     assert.deepEqual(
         h3.polygonToCellsExperimental(memoryTestPolygon, 4, flags),
@@ -135,7 +135,7 @@ test('polygonToCellsExperimental - releases polygon memory (#168)', assert => {
     assert.end();
 });
 
-test('isValidCell', assert => {
+test('isValidCell', (assert) => {
     assert.ok(h3.isValidCell('85283473fffffff'), 'H3 index is considered an index');
     assert.ok(h3.isValidCell('821C37FFFFFFFFF'), 'H3 index in upper case is considered an index');
     assert.ok(
@@ -185,7 +185,7 @@ test('isValidCell', assert => {
     assert.end();
 });
 
-test('isValidIndex', assert => {
+test('isValidIndex', (assert) => {
     assert.ok(h3.isValidIndex('85283473fffffff'), 'H3 index is considered an index');
     assert.ok(h3.isValidIndex('821C37FFFFFFFFF'), 'H3 index in upper case is considered an index');
     assert.ok(
@@ -229,7 +229,7 @@ test('isValidIndex', assert => {
     assert.end();
 });
 
-test('isValidIndex directedEdge', assert => {
+test('isValidIndex directedEdge', (assert) => {
     const origin = '891ea6d6533ffff';
     const destination = '891ea6d65afffff';
 
@@ -240,19 +240,19 @@ test('isValidIndex directedEdge', assert => {
         'Output of getH3UnidirectionalEdge is valid'
     );
 
-    ['lolwut', undefined, null, {}, 42].forEach(badInput => {
+    ['lolwut', undefined, null, {}, 42].forEach((badInput) => {
         assert.equal(h3.isValidIndex(badInput), false, `${badInput} is not valid`);
     });
 
     assert.end();
 });
 
-test('isValidIndex vertex', assert => {
+test('isValidIndex vertex', (assert) => {
     assert.equal(h3.isValidIndex('2222597fffffffff'), true, 'vertex index is an index');
     assert.end();
 });
 
-test('isValidCell split long', assert => {
+test('isValidCell split long', (assert) => {
     assert.ok(h3.isValidCell([0x3fffffff, 0x8528347]), 'Integer H3 index is considered an index');
     assert.ok(
         !h3.isValidCell([0x73fffffff, 0xff2834]),
@@ -267,7 +267,7 @@ test('isValidCell split long', assert => {
     assert.end();
 });
 
-test('isValidIndex split long', assert => {
+test('isValidIndex split long', (assert) => {
     assert.ok(h3.isValidIndex([0x3fffffff, 0x8528347]), 'Integer H3 index is considered an index');
     assert.ok(
         !h3.isValidIndex([0x73fffffff, 0xff2834]),
@@ -282,7 +282,7 @@ test('isValidIndex split long', assert => {
     assert.end();
 });
 
-test('latLngToCell', assert => {
+test('latLngToCell', (assert) => {
     const h3Index = h3.latLngToCell(37.3615593, -122.0553238, 5);
     assert.equal(h3Index, '85283473fffffff', 'Got the expected H3 index back');
     const ffffffffAddress = h3.latLngToCell(30.943387, -164.991559, 5);
@@ -292,13 +292,13 @@ test('latLngToCell', assert => {
     assert.end();
 });
 
-test('latLngToCell - longitude wrapping', assert => {
+test('latLngToCell - longitude wrapping', (assert) => {
     const h3Index = h3.latLngToCell(37.3615593, -122.0553238 + 360.0, 5);
     assert.equal(h3Index, '85283473fffffff', 'world-wrapping lng accepted');
     assert.end();
 });
 
-test('latLngToCell - invalid lat/lng', assert => {
+test('latLngToCell - invalid lat/lng', (assert) => {
     assert.throws(
         () => h3.latLngToCell(Infinity, 0, 5),
         {code: E_LATLNG_DOMAIN},
@@ -323,7 +323,7 @@ test('latLngToCell - invalid lat/lng', assert => {
     assert.end();
 });
 
-test('getResolution', assert => {
+test('getResolution', (assert) => {
     assert.equal(h3.getResolution(), -1, 'Got an invalid resolution back with no query');
     for (let res = 0; res < 16; res++) {
         const h3Index = h3.latLngToCell(37.3615593, -122.0553238, res);
@@ -332,7 +332,7 @@ test('getResolution', assert => {
     assert.end();
 });
 
-test('getResolution - integers', assert => {
+test('getResolution - integers', (assert) => {
     for (let res = 0; res < 16; res++) {
         // Same as in h3GetResolution above
         const h3Index = h3.latLngToCell(37.3615593, -122.0553238, res);
@@ -342,14 +342,14 @@ test('getResolution - integers', assert => {
     assert.end();
 });
 
-test('getResolution - directed edge and vertex', assert => {
+test('getResolution - directed edge and vertex', (assert) => {
     const edge = '1591ea6d6533ffff';
     assert.equal(h3.getResolution(edge), 9, 'Got resolution for a directed edge index');
     assert.equal(h3.getResolution('2222597fffffffff'), 2, 'Got resolution for a vertex index');
     assert.end();
 });
 
-test('cellToLatLng', assert => {
+test('cellToLatLng', (assert) => {
     const latlng = h3.cellToLatLng('85283473fffffff');
     assert.deepEqual(
         toLowPrecision(latlng),
@@ -359,7 +359,7 @@ test('cellToLatLng', assert => {
     assert.end();
 });
 
-test('cellToLatLng - Integer', assert => {
+test('cellToLatLng - Integer', (assert) => {
     const latlng = h3.cellToLatLng([0x3fffffff, 0x8528347]);
     assert.deepEqual(
         toLowPrecision(latlng),
@@ -369,7 +369,7 @@ test('cellToLatLng - Integer', assert => {
     assert.end();
 });
 
-test('cellToBoundary', assert => {
+test('cellToBoundary', (assert) => {
     const latlngs = h3.cellToBoundary('85283473fffffff');
     const expectedlatlngs = [
         [37.271355866731895, -121.91508032705622],
@@ -387,7 +387,7 @@ test('cellToBoundary', assert => {
     assert.end();
 });
 
-test('cellToBoundary - GeoJson', assert => {
+test('cellToBoundary - GeoJson', (assert) => {
     const latlngs = h3.cellToBoundary('85283473fffffff', true);
     const expectedlatlngs = [
         [37.271355866731895, -121.91508032705622].reverse(),
@@ -407,7 +407,7 @@ test('cellToBoundary - GeoJson', assert => {
     assert.end();
 });
 
-test('cellToBoundary - 10-Vertex Pentagon', assert => {
+test('cellToBoundary - 10-Vertex Pentagon', (assert) => {
     const latlngs = h3.cellToBoundary('81623ffffffffff', true);
     const expectedlatlngs = [
         [55.94007484027041, 12.754829243237465],
@@ -431,7 +431,7 @@ test('cellToBoundary - 10-Vertex Pentagon', assert => {
     assert.end();
 });
 
-test('gridDisk', assert => {
+test('gridDisk', (assert) => {
     const hexagons = h3.gridDisk('8928308280fffff', 1);
     assert.equal(1 + 6, hexagons.length, 'got the expected number of hexagons for a single ring');
     [
@@ -442,13 +442,13 @@ test('gridDisk', assert => {
         '89283082803ffff',
         '89283082873ffff',
         '8928308283bffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridDisk 2', assert => {
+test('gridDisk 2', (assert) => {
     const hexagons = h3.gridDisk('8928308280fffff', 2);
     assert.equal(1 + 6 + 12, hexagons.length, 'got the expected number of hexagons for two rings');
     [
@@ -471,13 +471,13 @@ test('gridDisk 2', assert => {
         '89283082807ffff',
         '8928308280bffff',
         '8928308280fffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridDisk - Bad Radius', assert => {
+test('gridDisk - Bad Radius', (assert) => {
     assert.throws(
         () => h3.gridDisk('8928308280fffff', -7),
         {code: E_DOMAIN},
@@ -486,7 +486,7 @@ test('gridDisk - Bad Radius', assert => {
     assert.end();
 });
 
-test('gridDisk - out of bounds', assert => {
+test('gridDisk - out of bounds', (assert) => {
     assert.throws(
         () => h3.gridDisk(['8928308280fffff'], 1e6),
         {code: E_ARRAY_LENGTH},
@@ -496,7 +496,7 @@ test('gridDisk - out of bounds', assert => {
     assert.end();
 });
 
-test('gridDisk - oversize allocation does not corrupt subsequent calls', assert => {
+test('gridDisk - oversize allocation does not corrupt subsequent calls', (assert) => {
     const cell = h3.latLngToCell(45, 45, 15);
     assert.equal(h3.gridDisk(cell, 2).length, 19, 'got the expected number of hexagons');
     assert.throws(
@@ -509,7 +509,7 @@ test('gridDisk - oversize allocation does not corrupt subsequent calls', assert 
     assert.end();
 });
 
-test('gridDisk - Pentagon', assert => {
+test('gridDisk - Pentagon', (assert) => {
     const hexagons = h3.gridDisk('821c07fffffffff', 1);
     assert.equal(
         1 + 5,
@@ -523,13 +523,13 @@ test('gridDisk - Pentagon', assert => {
         '821c17fffffffff',
         '821c1ffffffffff',
         '821c37fffffffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridDisk - Edge case', assert => {
+test('gridDisk - Edge case', (assert) => {
     // There was an issue reading particular 64-bit integers correctly, this kRing ran into it
     const hexagons = h3.gridDisk('8928308324bffff', 1);
     assert.equal(1 + 6, hexagons.length, 'got the expected number of hexagons');
@@ -541,13 +541,13 @@ test('gridDisk - Edge case', assert => {
         '8928308325bffff',
         '89283083243ffff',
         '8928308324fffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridDiskDistances', assert => {
+test('gridDiskDistances', (assert) => {
     const hexagons = h3.gridDiskDistances('8928308280fffff', 1);
     assert.equal(1, hexagons[0].length, 'got the expected number of hexagons for the origin');
     assert.equal(6, hexagons[1].length, 'got the expected number of hexagons for ring 1');
@@ -560,13 +560,13 @@ test('gridDiskDistances', assert => {
         '89283082803ffff',
         '89283082873ffff',
         '8928308283bffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons[1].indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridDiskDistances - 2 rings', assert => {
+test('gridDiskDistances - 2 rings', (assert) => {
     const hexagons = h3.gridDiskDistances('8928308280fffff', 2);
     assert.equal(1, hexagons[0].length, 'got the expected number of hexagons for the origin');
     assert.equal(6, hexagons[1].length, 'got the expected number of hexagons for ring 1');
@@ -580,7 +580,7 @@ test('gridDiskDistances - 2 rings', assert => {
         '89283082803ffff',
         '89283082873ffff',
         '8928308283bffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons[1].indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
 
@@ -597,14 +597,14 @@ test('gridDiskDistances - 2 rings', assert => {
         '892830828abffff',
         '89283082847ffff',
         '89283082867ffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons[2].indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
 
     assert.end();
 });
 
-test('gridDiskDistances - Pentagon', assert => {
+test('gridDiskDistances - Pentagon', (assert) => {
     const hexagons = h3.gridDiskDistances('821c07fffffffff', 1);
 
     assert.equal(1, hexagons[0].length, 'got the expected number of hexagons for the origin');
@@ -621,13 +621,13 @@ test('gridDiskDistances - Pentagon', assert => {
         '821c17fffffffff',
         '821c1ffffffffff',
         '821c37fffffffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons[1].indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridDiskDistances - out of bounds', assert => {
+test('gridDiskDistances - out of bounds', (assert) => {
     assert.throws(
         () => h3.gridDiskDistances(['8928308280fffff'], 1e6),
         {code: E_ARRAY_LENGTH},
@@ -637,10 +637,10 @@ test('gridDiskDistances - out of bounds', assert => {
     assert.end();
 });
 
-test('gridDiskDistances - oversize allocation does not corrupt subsequent calls', assert => {
+test('gridDiskDistances - oversize allocation does not corrupt subsequent calls', (assert) => {
     const cell = h3.latLngToCell(45, 45, 15);
     assert.deepEqual(
-        h3.gridDiskDistances(cell, 2).map(ring => ring.length),
+        h3.gridDiskDistances(cell, 2).map((ring) => ring.length),
         [1, 6, 12],
         'got the expected number of cells in each ring'
     );
@@ -650,7 +650,7 @@ test('gridDiskDistances - oversize allocation does not corrupt subsequent calls'
         'throws if the output cannot be allocated'
     );
     assert.deepEqual(
-        h3.gridDiskDistances(cell, 2).map(ring => ring.length),
+        h3.gridDiskDistances(cell, 2).map((ring) => ring.length),
         [1, 6, 12],
         'subsequent calls still work'
     );
@@ -658,7 +658,7 @@ test('gridDiskDistances - oversize allocation does not corrupt subsequent calls'
     assert.end();
 });
 
-test('gridRing', assert => {
+test('gridRing', (assert) => {
     const hexagons = h3.gridRing('8928308280fffff', 1);
     assert.equal(6, hexagons.length, 'got the expected number of hexagons for ring 1');
 
@@ -669,13 +669,13 @@ test('gridRing', assert => {
         '89283082803ffff',
         '89283082873ffff',
         '8928308283bffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridRing - ring 2', assert => {
+test('gridRing - ring 2', (assert) => {
     const hexagons = h3.gridRing('8928308280fffff', 2);
     assert.equal(12, hexagons.length, 'got the expected number of hexagons for ring 1');
 
@@ -692,19 +692,19 @@ test('gridRing - ring 2', assert => {
         '892830828abffff',
         '89283082847ffff',
         '89283082867ffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridRing - ring 0', assert => {
+test('gridRing - ring 0', (assert) => {
     const hexagons = h3.gridRing('8928308280fffff', 0);
     assert.deepEqual(hexagons, ['8928308280fffff'], 'Got origin in ring 0');
     assert.end();
 });
 
-test('gridRing - pentagon', assert => {
+test('gridRing - pentagon', (assert) => {
     const hexagons = h3.gridRing('821c07fffffffff', 2);
     assert.equal(10, hexagons.length, 'got the expected number of hexagons for ring 2');
 
@@ -719,7 +719,7 @@ test('gridRing - pentagon', assert => {
         '821ce7fffffffff',
         '821caffffffffff',
         '821d0ffffffffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
 
@@ -732,7 +732,7 @@ test('gridRing - pentagon', assert => {
         '821c1ffffffffff',
         '821c27fffffffff',
         '821c2ffffffffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons2.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
 
@@ -742,7 +742,7 @@ test('gridRing - pentagon', assert => {
     assert.end();
 });
 
-test('gridRing - oversize allocation does not corrupt subsequent calls', assert => {
+test('gridRing - oversize allocation does not corrupt subsequent calls', (assert) => {
     const cell = '8928308280fffff';
     assert.equal(h3.gridRing(cell, 1).length, 6, 'got the expected number of hexagons');
     assert.throws(
@@ -755,7 +755,7 @@ test('gridRing - oversize allocation does not corrupt subsequent calls', assert 
     assert.end();
 });
 
-test('gridRingUnsafe', assert => {
+test('gridRingUnsafe', (assert) => {
     const hexagons = h3.gridRingUnsafe('8928308280fffff', 1);
     assert.equal(6, hexagons.length, 'got the expected number of hexagons for ring 1');
 
@@ -766,13 +766,13 @@ test('gridRingUnsafe', assert => {
         '89283082803ffff',
         '89283082873ffff',
         '8928308283bffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridRingUnsafe - ring 2', assert => {
+test('gridRingUnsafe - ring 2', (assert) => {
     const hexagons = h3.gridRingUnsafe('8928308280fffff', 2);
     assert.equal(12, hexagons.length, 'got the expected number of hexagons for ring 1');
 
@@ -789,19 +789,19 @@ test('gridRingUnsafe - ring 2', assert => {
         '892830828abffff',
         '89283082847ffff',
         '89283082867ffff'
-    ].forEach(hexagonAddress => {
+    ].forEach((hexagonAddress) => {
         assert.ok(hexagons.indexOf(hexagonAddress) > -1, 'found an expected hexagon');
     });
     assert.end();
 });
 
-test('gridRingUnsafe - ring 0', assert => {
+test('gridRingUnsafe - ring 0', (assert) => {
     const hexagons = h3.gridRingUnsafe('8928308280fffff', 0);
     assert.deepEqual(hexagons, ['8928308280fffff'], 'Got origin in ring 0');
     assert.end();
 });
 
-test('gridRingUnsafe - pentagon', assert => {
+test('gridRingUnsafe - pentagon', (assert) => {
     assert.throws(
         () => h3.gridRingUnsafe('821c07fffffffff', 2),
         {code: E_PENTAGON},
@@ -821,7 +821,7 @@ test('gridRingUnsafe - pentagon', assert => {
     assert.end();
 });
 
-test('polygonToCells', assert => {
+test('polygonToCells', (assert) => {
     const hexagons = h3.polygonToCells(
         [
             [
@@ -839,7 +839,7 @@ test('polygonToCells', assert => {
     assert.end();
 });
 
-test('polygonToCells - GeoJson', assert => {
+test('polygonToCells - GeoJson', (assert) => {
     const hexagons = h3.polygonToCells(
         [
             [
@@ -858,7 +858,7 @@ test('polygonToCells - GeoJson', assert => {
     assert.end();
 });
 
-test('polygonToCells - Single Loop', assert => {
+test('polygonToCells - Single Loop', (assert) => {
     const hexagons = h3.polygonToCells(
         [
             [37.813318999983238, -122.4089866999972145],
@@ -874,7 +874,7 @@ test('polygonToCells - Single Loop', assert => {
     assert.end();
 });
 
-test('polygonToCells - Single Loop GeoJson', assert => {
+test('polygonToCells - Single Loop GeoJson', (assert) => {
     const hexagons = h3.polygonToCells(
         [
             [-122.4089866999972145, 37.813318999983238],
@@ -891,7 +891,7 @@ test('polygonToCells - Single Loop GeoJson', assert => {
     assert.end();
 });
 
-test('polygonToCells - Single Loop Transmeridian', assert => {
+test('polygonToCells - Single Loop Transmeridian', (assert) => {
     const hexagons = h3.polygonToCells(
         [
             [0.5729577951308232, -179.4270422048692],
@@ -905,19 +905,19 @@ test('polygonToCells - Single Loop Transmeridian', assert => {
     assert.end();
 });
 
-test('polygonToCells - Empty', assert => {
+test('polygonToCells - Empty', (assert) => {
     const hexagons = h3.polygonToCells([], 9);
     assert.equal(hexagons.length, 0, 'got no hexagons back');
     assert.end();
 });
 
-test('polygonToCells - Empty Loop', assert => {
+test('polygonToCells - Empty Loop', (assert) => {
     const hexagons = h3.polygonToCells([[]], 9);
     assert.equal(hexagons.length, 0, 'got no hexagons back');
     assert.end();
 });
 
-test('polygonToCells - Bad Input', assert => {
+test('polygonToCells - Bad Input', (assert) => {
     assert.throws(() => h3.polygonToCells([]), {code: E_RES_DOMAIN});
     assert.throws(() => h3.polygonToCells([], 42), {code: E_RES_DOMAIN});
     assert.throws(() => h3.polygonToCells([], null), {code: E_RES_DOMAIN});
@@ -928,7 +928,7 @@ test('polygonToCells - Bad Input', assert => {
     assert.end();
 });
 
-test('polygonToCells - out of bounds', assert => {
+test('polygonToCells - out of bounds', (assert) => {
     const polygon = [
         [85, 85],
         [85, -85],
@@ -944,7 +944,7 @@ test('polygonToCells - out of bounds', assert => {
     assert.end();
 });
 
-test('polygonToCells - With Hole', assert => {
+test('polygonToCells - With Hole', (assert) => {
     const hexagons = h3.polygonToCells(
         [
             [
@@ -967,7 +967,7 @@ test('polygonToCells - With Hole', assert => {
     assert.end();
 });
 
-test('polygonToCells - With Hole GeoJson', assert => {
+test('polygonToCells - With Hole GeoJson', (assert) => {
     const hexagons = h3.polygonToCells(
         [
             [
@@ -991,7 +991,7 @@ test('polygonToCells - With Hole GeoJson', assert => {
     assert.end();
 });
 
-test('polygonToCells - With Two Holes', assert => {
+test('polygonToCells - With Two Holes', (assert) => {
     const hexagons = h3.polygonToCells(
         [
             [
@@ -1019,7 +1019,7 @@ test('polygonToCells - With Two Holes', assert => {
     assert.end();
 });
 
-test('polygonToCells - BBox corners (#67)', assert => {
+test('polygonToCells - BBox corners (#67)', (assert) => {
     const {north, south, east, west} = {
         east: -56.25,
         north: -33.13755119234615,
@@ -1038,7 +1038,7 @@ test('polygonToCells - BBox corners (#67)', assert => {
     assert.end();
 });
 
-test('polygonToCells - memory management bug (#103)', assert => {
+test('polygonToCells - memory management bug (#103)', (assert) => {
     // Note that when this memory mangement issue occurs, it makes a number of *other* tests fail.
     // Unfortunately this test itself doesn't seem to fail, though the original pair of polygons
     // in #103 failed deterministically with this length check.
@@ -1057,7 +1057,7 @@ test('polygonToCells - memory management bug (#103)', assert => {
     assert.end();
 });
 
-test('polygonToCells - memory management bug (#103, holes)', assert => {
+test('polygonToCells - memory management bug (#103, holes)', (assert) => {
     const simplePolygon = makePolygon(4);
     const complexPolygon = [simplePolygon, makePolygon(1260, 0.5), makePolygon(2000, 0.5)];
 
@@ -1073,7 +1073,7 @@ test('polygonToCells - memory management bug (#103, holes)', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental', assert => {
+test('polygonToCellsExperimental', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [
@@ -1092,7 +1092,7 @@ test('polygonToCellsExperimental', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - full', assert => {
+test('polygonToCellsExperimental - full', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [
@@ -1111,7 +1111,7 @@ test('polygonToCellsExperimental - full', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - overlapping', assert => {
+test('polygonToCellsExperimental - overlapping', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [
@@ -1130,7 +1130,7 @@ test('polygonToCellsExperimental - overlapping', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - overlapping bbox', assert => {
+test('polygonToCellsExperimental - overlapping bbox', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [
@@ -1149,7 +1149,7 @@ test('polygonToCellsExperimental - overlapping bbox', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - GeoJson', assert => {
+test('polygonToCellsExperimental - GeoJson', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [
@@ -1169,7 +1169,7 @@ test('polygonToCellsExperimental - GeoJson', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - Single Loop', assert => {
+test('polygonToCellsExperimental - Single Loop', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [37.813318999983238, -122.4089866999972145],
@@ -1186,7 +1186,7 @@ test('polygonToCellsExperimental - Single Loop', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - Single Loop GeoJson', assert => {
+test('polygonToCellsExperimental - Single Loop GeoJson', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [-122.4089866999972145, 37.813318999983238],
@@ -1204,7 +1204,7 @@ test('polygonToCellsExperimental - Single Loop GeoJson', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - Single Loop Transmeridian', assert => {
+test('polygonToCellsExperimental - Single Loop Transmeridian', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [0.5729577951308232, -179.4270422048692],
@@ -1219,7 +1219,7 @@ test('polygonToCellsExperimental - Single Loop Transmeridian', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - Empty', assert => {
+test('polygonToCellsExperimental - Empty', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [],
         9,
@@ -1229,7 +1229,7 @@ test('polygonToCellsExperimental - Empty', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - Empty Loop', assert => {
+test('polygonToCellsExperimental - Empty Loop', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [[]],
         9,
@@ -1239,7 +1239,7 @@ test('polygonToCellsExperimental - Empty Loop', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - Bad Input', assert => {
+test('polygonToCellsExperimental - Bad Input', (assert) => {
     assert.throws(() => h3.polygonToCellsExperimental([]), {code: E_RES_DOMAIN});
     assert.throws(() => h3.polygonToCellsExperimental([], 42), {code: E_RES_DOMAIN});
     assert.throws(() => h3.polygonToCellsExperimental([], null), {code: E_RES_DOMAIN});
@@ -1252,7 +1252,7 @@ test('polygonToCellsExperimental - Bad Input', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - out of bounds', assert => {
+test('polygonToCellsExperimental - out of bounds', (assert) => {
     const polygon = [
         [85, 85],
         [85, -85],
@@ -1269,7 +1269,7 @@ test('polygonToCellsExperimental - out of bounds', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - With Hole', assert => {
+test('polygonToCellsExperimental - With Hole', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [
@@ -1293,7 +1293,7 @@ test('polygonToCellsExperimental - With Hole', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - With Hole GeoJson', assert => {
+test('polygonToCellsExperimental - With Hole GeoJson', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [
@@ -1318,7 +1318,7 @@ test('polygonToCellsExperimental - With Hole GeoJson', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - With Two Holes', assert => {
+test('polygonToCellsExperimental - With Two Holes', (assert) => {
     const hexagons = h3.polygonToCellsExperimental(
         [
             [
@@ -1347,7 +1347,7 @@ test('polygonToCellsExperimental - With Two Holes', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - BBox corners (#67)', assert => {
+test('polygonToCellsExperimental - BBox corners (#67)', (assert) => {
     const {north, south, east, west} = {
         east: -56.25,
         north: -33.13755119234615,
@@ -1370,7 +1370,7 @@ test('polygonToCellsExperimental - BBox corners (#67)', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - memory management bug (#103)', assert => {
+test('polygonToCellsExperimental - memory management bug (#103)', (assert) => {
     // Note that when this memory mangement issue occurs, it makes a number of *other* tests fail.
     // Unfortunately this test itself doesn't seem to fail, though the original pair of polygons
     // in #103 failed deterministically with this length check.
@@ -1397,7 +1397,7 @@ test('polygonToCellsExperimental - memory management bug (#103)', assert => {
     assert.end();
 });
 
-test('polygonToCellsExperimental - memory management bug (#103, holes)', assert => {
+test('polygonToCellsExperimental - memory management bug (#103, holes)', (assert) => {
     const simplePolygon = makePolygon(4);
     const complexPolygon = [simplePolygon, makePolygon(1260, 0.5), makePolygon(2000, 0.5)];
 
@@ -1421,7 +1421,7 @@ test('polygonToCellsExperimental - memory management bug (#103, holes)', assert 
     assert.end();
 });
 
-test('cellsToMultiPolygon - Empty', assert => {
+test('cellsToMultiPolygon - Empty', (assert) => {
     const h3Indexes = [];
     const multiPolygon = h3.cellsToMultiPolygon(h3Indexes);
 
@@ -1430,7 +1430,7 @@ test('cellsToMultiPolygon - Empty', assert => {
     assert.end();
 });
 
-test('cellsToMultiPolygon - Single', assert => {
+test('cellsToMultiPolygon - Single', (assert) => {
     const h3Indexes = ['89283082837ffff'];
     const multiPolygon = h3.cellsToMultiPolygon(h3Indexes);
     const vertices = h3.cellToBoundary(h3Indexes[0]);
@@ -1441,7 +1441,7 @@ test('cellsToMultiPolygon - Single', assert => {
     assert.end();
 });
 
-test('cellsToMultiPolygon - Single GeoJson', assert => {
+test('cellsToMultiPolygon - Single GeoJson', (assert) => {
     const h3Indexes = ['89283082837ffff'];
     const multiPolygon = h3.cellsToMultiPolygon(h3Indexes, true);
     const vertices = h3.cellToBoundary(h3Indexes[0], true);
@@ -1452,7 +1452,7 @@ test('cellsToMultiPolygon - Single GeoJson', assert => {
     assert.end();
 });
 
-test('cellsToMultiPolygon - Contiguous 2', assert => {
+test('cellsToMultiPolygon - Contiguous 2', (assert) => {
     // the second hexagon shares v0 and v1 with the first
     const h3Indexes = ['89283082837ffff', '89283082833ffff'];
     const multiPolygon = h3.cellsToMultiPolygon(h3Indexes);
@@ -1480,7 +1480,7 @@ test('cellsToMultiPolygon - Contiguous 2', assert => {
     assert.end();
 });
 
-test('cellsToMultiPolygon - Non-contiguous 2', assert => {
+test('cellsToMultiPolygon - Non-contiguous 2', (assert) => {
     // the second hexagon does not touch the first
     const h3Indexes = ['89283082837ffff', '8928308280fffff'];
     const multiPolygon = h3.cellsToMultiPolygon(h3Indexes);
@@ -1493,7 +1493,7 @@ test('cellsToMultiPolygon - Non-contiguous 2', assert => {
     assert.end();
 });
 
-test('cellsToMultiPolygon - Hole', assert => {
+test('cellsToMultiPolygon - Hole', (assert) => {
     // Six hexagons in a ring around a hole
     const h3Indexes = [
         '892830828c7ffff',
@@ -1513,7 +1513,7 @@ test('cellsToMultiPolygon - Hole', assert => {
     assert.end();
 });
 
-test('cellsToMultiPolygon - kRing', assert => {
+test('cellsToMultiPolygon - kRing', (assert) => {
     // 2-ring in order returned by algo
     let h3Indexes = h3.gridDisk('8930062838bffff', 2);
     let multiPolygon = h3.cellsToMultiPolygon(h3Indexes);
@@ -1559,7 +1559,7 @@ test('cellsToMultiPolygon - kRing', assert => {
     assert.end();
 });
 
-test('cellsToMultiPolygon - Nested Donuts', assert => {
+test('cellsToMultiPolygon - Nested Donuts', (assert) => {
     const origin = '892830828c7ffff';
     const h3Indexes = h3.gridRingUnsafe(origin, 1).concat(h3.gridRingUnsafe(origin, 3));
     const multiPolygon = h3.cellsToMultiPolygon(h3Indexes);
@@ -1577,7 +1577,7 @@ test('cellsToMultiPolygon - Nested Donuts', assert => {
     assert.end();
 });
 
-test('compactCells and uncompactCells', assert => {
+test('compactCells and uncompactCells', (assert) => {
     const hexagons = h3.polygonToCells(
         [
             [
@@ -1598,7 +1598,7 @@ test('compactCells and uncompactCells', assert => {
     assert.end();
 });
 
-test('compactCells - Empty', assert => {
+test('compactCells - Empty', (assert) => {
     assert.deepEqual(h3.compactCells(), [], 'got an empty array for an undefined input');
     assert.deepEqual(h3.compactCells(null), [], 'got an empty array for a falsy input');
     assert.deepEqual(h3.compactCells([]), [], 'got an empty array for an empty input');
@@ -1607,7 +1607,7 @@ test('compactCells - Empty', assert => {
     assert.end();
 });
 
-test('compactCells - Res 0 edge case, issue #159', assert => {
+test('compactCells - Res 0 edge case, issue #159', (assert) => {
     // k-ring around a res 0 pentagon
     const cells = h3.gridDisk('820807fffffffff', 4);
 
@@ -1617,7 +1617,7 @@ test('compactCells - Res 0 edge case, issue #159', assert => {
     assert.end();
 });
 
-test('uncompactCells - Empty', assert => {
+test('uncompactCells - Empty', (assert) => {
     assert.deepEqual(
         h3.uncompactCells(undefined, 9),
         [],
@@ -1630,12 +1630,9 @@ test('uncompactCells - Empty', assert => {
     assert.end();
 });
 
-test('compactCells - Invalid', assert => {
+test('compactCells - Invalid', (assert) => {
     // A slightly ridiculous substitute for Array#fill
-    const dupeHexagons = new Array(11)
-        .join('8500924bfffffff,')
-        .split(',')
-        .slice(0, -1);
+    const dupeHexagons = new Array(11).join('8500924bfffffff,').split(',').slice(0, -1);
     assert.throws(
         () => h3.compactCells(dupeHexagons, 9),
         {code: E_DUPLICATE_INPUT},
@@ -1645,7 +1642,7 @@ test('compactCells - Invalid', assert => {
     assert.end();
 });
 
-test('uncompactCells - Invalid', assert => {
+test('uncompactCells - Invalid', (assert) => {
     const hexagons = [h3.latLngToCell(37.3615593, -122.0553238, 10)];
     assert.throws(
         () => h3.uncompactCells(hexagons, 5),
@@ -1656,7 +1653,7 @@ test('uncompactCells - Invalid', assert => {
     assert.end();
 });
 
-test('uncompactCells - integer', assert => {
+test('uncompactCells - integer', (assert) => {
     assert.deepEqual(
         h3.uncompactCells([[0x3fffffff, 0x8528347]], 5),
         ['85283473fffffff'],
@@ -1666,7 +1663,7 @@ test('uncompactCells - integer', assert => {
     assert.end();
 });
 
-test('uncompactCells - out of bounds', assert => {
+test('uncompactCells - out of bounds', (assert) => {
     assert.throws(
         () => h3.uncompactCells(['8029fffffffffff'], 15),
         {code: E_ARRAY_LENGTH},
@@ -1676,7 +1673,7 @@ test('uncompactCells - out of bounds', assert => {
     assert.end();
 });
 
-test('uncompactCells - oversize allocation does not corrupt subsequent calls', assert => {
+test('uncompactCells - oversize allocation does not corrupt subsequent calls', (assert) => {
     const cells = ['8029fffffffffff'];
     assert.equal(h3.uncompactCells(cells, 2).length, 49, 'got the expected number of cells');
     assert.throws(
@@ -1689,7 +1686,7 @@ test('uncompactCells - oversize allocation does not corrupt subsequent calls', a
     assert.end();
 });
 
-test('isPentagon', assert => {
+test('isPentagon', (assert) => {
     assert.equals(h3.isPentagon('8928308280fffff'), false, 'False for hexagon');
     assert.equals(h3.isPentagon('821c07fffffffff'), true, 'True for pentagon');
     assert.equals(h3.isPentagon('foo'), false, 'False for invalid (bad string)');
@@ -1697,7 +1694,7 @@ test('isPentagon', assert => {
     assert.end();
 });
 
-test('getIndexDigit', assert => {
+test('getIndexDigit', (assert) => {
     assert.throws(
         () => h3.getIndexDigit('8928308280fffff', 0),
         {code: E_RES_DOMAIN},
@@ -1722,7 +1719,7 @@ test('getIndexDigit', assert => {
     assert.end();
 });
 
-test('constructCell', assert => {
+test('constructCell', (assert) => {
     assert.throws(
         () =>
             h3.constructCell(
@@ -1763,7 +1760,7 @@ test('constructCell', assert => {
     assert.end();
 });
 
-test('isResClassIII', assert => {
+test('isResClassIII', (assert) => {
     // Test all even indexes
     for (let i = 0; i < 15; i += 2) {
         const h3Index = h3.latLngToCell(37.3615593, -122.0553238, i);
@@ -1779,7 +1776,7 @@ test('isResClassIII', assert => {
     assert.end();
 });
 
-test('getIcosahedronFaces', assert => {
+test('getIcosahedronFaces', (assert) => {
     [
         {name: 'single face', h3Index: '85283473fffffff', expected: 1},
         {name: 'edge adjacent', h3Index: '821c37fffffffff', expected: 1},
@@ -1792,7 +1789,7 @@ test('getIcosahedronFaces', assert => {
         assert.equal(faces.length, expected, `Got expected face count for ${name}`);
         assert.equal(faces.length, new Set(faces).size, `Faces are unique for ${name}`);
         assert.ok(
-            faces.every(face => face >= 0 && face < 20),
+            faces.every((face) => face >= 0 && face < 20),
             `Got face indexes in expected range for ${name}`
         );
     });
@@ -1800,7 +1797,7 @@ test('getIcosahedronFaces', assert => {
     assert.end();
 });
 
-test('getBaseCellNumber', assert => {
+test('getBaseCellNumber', (assert) => {
     const h3Index = '8928308280fffff';
 
     assert.equal(h3.getBaseCellNumber(h3Index), 20, 'Got expected base cell');
@@ -1808,7 +1805,7 @@ test('getBaseCellNumber', assert => {
     assert.end();
 });
 
-test('cellToParent', assert => {
+test('cellToParent', (assert) => {
     // NB: This test will not work with every hexagon, it has to be a location
     // that does not fall in the margin of error between the 7 children and
     // the parent's true boundaries at every resolution
@@ -1826,7 +1823,7 @@ test('cellToParent', assert => {
     assert.end();
 });
 
-test('cellToParent - Invalid', assert => {
+test('cellToParent - Invalid', (assert) => {
     const h3Index = '8928308280fffff';
 
     assert.throws(
@@ -1847,7 +1844,7 @@ test('cellToParent - Invalid', assert => {
     assert.end();
 });
 
-test('cellToChildren', assert => {
+test('cellToChildren', (assert) => {
     const lat = 37.81331899988944;
     const lng = -122.409290778685;
     const h3Index = h3.latLngToCell(lat, lng, 7);
@@ -1870,7 +1867,7 @@ test('cellToChildren', assert => {
     assert.end();
 });
 
-test('cellToChildren - out of bounds', assert => {
+test('cellToChildren - out of bounds', (assert) => {
     assert.throws(
         () => h3.cellToChildren('8029fffffffffff', 15),
         {code: E_ARRAY_LENGTH},
@@ -1880,7 +1877,7 @@ test('cellToChildren - out of bounds', assert => {
     assert.end();
 });
 
-test('cellToChildren - oversize allocation does not corrupt subsequent calls', assert => {
+test('cellToChildren - oversize allocation does not corrupt subsequent calls', (assert) => {
     const cell = '8029fffffffffff';
     assert.equal(h3.cellToChildren(cell, 2).length, 49, 'got the expected number of children');
     assert.throws(
@@ -1893,7 +1890,7 @@ test('cellToChildren - oversize allocation does not corrupt subsequent calls', a
     assert.end();
 });
 
-test('cellToCenterChild', assert => {
+test('cellToCenterChild', (assert) => {
     const baseIndex = '8029fffffffffff';
     const [lat, lng] = h3.cellToLatLng(baseIndex);
     for (let res = 0; res < 14; res++) {
@@ -1912,7 +1909,7 @@ test('cellToCenterChild', assert => {
     assert.end();
 });
 
-test('cellToCenterChild - Invalid', assert => {
+test('cellToCenterChild - Invalid', (assert) => {
     const h3Index = '8928308280fffff';
 
     assert.throws(
@@ -1931,7 +1928,7 @@ test('cellToCenterChild - Invalid', assert => {
     assert.end();
 });
 
-test('cellToChildPos', assert => {
+test('cellToChildPos', (assert) => {
     const h3Index = '88283080ddfffff';
     assert.equal(h3.cellToChildPos(h3Index, 8), 0, 'Got expected value for same res');
     assert.equal(h3.cellToChildPos(h3Index, 7), 6, 'Got expected value for 1st-level parent');
@@ -1939,7 +1936,7 @@ test('cellToChildPos', assert => {
     assert.end();
 });
 
-test('cellToChildPos - error', assert => {
+test('cellToChildPos - error', (assert) => {
     const h3Index = '88283080ddfffff';
     assert.throws(
         () => h3.cellToChildPos(h3Index, 12),
@@ -1954,7 +1951,7 @@ test('cellToChildPos - error', assert => {
     assert.end();
 });
 
-test('childPosToCell', assert => {
+test('childPosToCell', (assert) => {
     const h3Index = '88283080ddfffff';
     assert.equal(h3.childPosToCell(0, h3Index, 8), h3Index, 'Got expected value for same res');
     assert.equal(h3.childPosToCell('0', h3Index, 8), h3Index, 'Got expected value for same res');
@@ -1971,7 +1968,7 @@ test('childPosToCell', assert => {
     assert.end();
 });
 
-test('childPosToCell - error', assert => {
+test('childPosToCell - error', (assert) => {
     const h3Index = '88283080ddfffff';
     assert.throws(
         () => h3.childPosToCell(6, h3Index, 5),
@@ -2008,7 +2005,7 @@ test('childPosToCell - error', assert => {
     assert.end();
 });
 
-test('cellToChildPos / childPosToCell round-trip', assert => {
+test('cellToChildPos / childPosToCell round-trip', (assert) => {
     // These are somewhat arbitrary, but cover a few different parts of the globe
     const testLatLngs = [
         [37.81331899988944, -122.409290778685],
@@ -2030,7 +2027,7 @@ test('cellToChildPos / childPosToCell round-trip', assert => {
     assert.end();
 });
 
-test('childPosToCell / cellToChildrenSize', assert => {
+test('childPosToCell / cellToChildrenSize', (assert) => {
     // one hexagon, one pentagon
     const baseCells = ['80bffffffffffff', '80a7fffffffffff'];
 
@@ -2056,7 +2053,7 @@ test('childPosToCell / cellToChildrenSize', assert => {
     assert.end();
 });
 
-test('cellToChildrenSize - errors', assert => {
+test('cellToChildrenSize - errors', (assert) => {
     const h3Index = '88283080ddfffff';
     assert.throws(
         () => h3.cellToChildrenSize(h3Index, 5),
@@ -2076,7 +2073,7 @@ test('cellToChildrenSize - errors', assert => {
     assert.end();
 });
 
-test('areNeighborCells', assert => {
+test('areNeighborCells', (assert) => {
     const origin = '891ea6d6533ffff';
     const adjacent = '891ea6d65afffff';
     const notAdjacent = '891ea6992dbffff';
@@ -2122,7 +2119,7 @@ test('areNeighborCells', assert => {
     assert.end();
 });
 
-test('cellsToDirectedEdge', assert => {
+test('cellsToDirectedEdge', (assert) => {
     const origin = '891ea6d6533ffff';
     const destination = '891ea6d65afffff';
     const edge = '1591ea6d6533ffff';
@@ -2161,7 +2158,7 @@ test('cellsToDirectedEdge', assert => {
     assert.end();
 });
 
-test('getDirectedEdgeOrigin', assert => {
+test('getDirectedEdgeOrigin', (assert) => {
     const origin = '891ea6d6533ffff';
     const edge = '1591ea6d6533ffff';
 
@@ -2182,7 +2179,7 @@ test('getDirectedEdgeOrigin', assert => {
     assert.end();
 });
 
-test('getDirectedEdgeDestination', assert => {
+test('getDirectedEdgeDestination', (assert) => {
     const destination = '891ea6d65afffff';
     const edge = '1591ea6d6533ffff';
 
@@ -2203,7 +2200,7 @@ test('getDirectedEdgeDestination', assert => {
     assert.end();
 });
 
-test('isValidDirectedEdge', assert => {
+test('isValidDirectedEdge', (assert) => {
     const origin = '891ea6d6533ffff';
     const destination = '891ea6d65afffff';
 
@@ -2214,14 +2211,14 @@ test('isValidDirectedEdge', assert => {
         'Output of getH3UnidirectionalEdge is valid'
     );
 
-    ['lolwut', undefined, null, {}, 42].forEach(badInput => {
+    ['lolwut', undefined, null, {}, 42].forEach((badInput) => {
         assert.equal(h3.isValidDirectedEdge(badInput), false, `${badInput} is not valid`);
     });
 
     assert.end();
 });
 
-test('directedEdgeToCells', assert => {
+test('directedEdgeToCells', (assert) => {
     const origin = '891ea6d6533ffff';
     const destination = '891ea6d65afffff';
     const edge = '1591ea6d6533ffff';
@@ -2241,14 +2238,14 @@ test('directedEdgeToCells', assert => {
     assert.end();
 });
 
-test('originToDirectedEdges', assert => {
+test('originToDirectedEdges', (assert) => {
     const origin = '8928308280fffff';
     const edges = h3.originToDirectedEdges(origin);
 
     assert.equal(edges.length, 6, 'got expected edge count');
 
     const neighbors = h3.gridRingUnsafe(origin, 1);
-    neighbors.forEach(neighbor => {
+    neighbors.forEach((neighbor) => {
         const edge = h3.cellsToDirectedEdge(origin, neighbor);
         assert.ok(edges.indexOf(edge) > -1, 'found edge to neighbor');
     });
@@ -2256,14 +2253,14 @@ test('originToDirectedEdges', assert => {
     assert.end();
 });
 
-test('originToDirectedEdges - pentagon', assert => {
+test('originToDirectedEdges - pentagon', (assert) => {
     const origin = '81623ffffffffff';
     const edges = h3.originToDirectedEdges(origin);
 
     assert.equal(edges.length, 5, 'got expected edge count');
 
-    const neighbors = h3.gridDisk(origin, 1).filter(hex => hex !== origin);
-    neighbors.forEach(neighbor => {
+    const neighbors = h3.gridDisk(origin, 1).filter((hex) => hex !== origin);
+    neighbors.forEach((neighbor) => {
         const edge = h3.cellsToDirectedEdge(origin, neighbor);
         assert.ok(edges.indexOf(edge) > -1, 'found edge to neighbor');
     });
@@ -2271,7 +2268,7 @@ test('originToDirectedEdges - pentagon', assert => {
     assert.end();
 });
 
-test('directedEdgeToBoundary', assert => {
+test('directedEdgeToBoundary', (assert) => {
     const origin = '85283473fffffff';
     const edges = h3.originToDirectedEdges(origin);
 
@@ -2299,7 +2296,7 @@ test('directedEdgeToBoundary', assert => {
     assert.end();
 });
 
-test('directedEdgeToBoundary - 10-vertex pentagon', assert => {
+test('directedEdgeToBoundary - 10-vertex pentagon', (assert) => {
     const origin = '81623ffffffffff';
     const edges = h3.originToDirectedEdges(origin);
 
@@ -2326,7 +2323,7 @@ test('directedEdgeToBoundary - 10-vertex pentagon', assert => {
     assert.end();
 });
 
-test('reverseDirectedEdge', assert => {
+test('reverseDirectedEdge', (assert) => {
     const origin = '85283473fffffff';
     const edges = h3.originToDirectedEdges(origin);
 
@@ -2339,7 +2336,7 @@ test('reverseDirectedEdge', assert => {
     assert.end();
 });
 
-test('reverseDirectedEdge', assert => {
+test('reverseDirectedEdge', (assert) => {
     assert.throws(
         () => {
             h3.reverseDirectedEdge('-1');
@@ -2357,7 +2354,7 @@ test('reverseDirectedEdge', assert => {
     assert.end();
 });
 
-test('gridDistance', assert => {
+test('gridDistance', (assert) => {
     const origin = h3.latLngToCell(37.5, -122, 9);
     for (let radius = 0; radius < 4; radius++) {
         const others = h3.gridRingUnsafe(origin, radius);
@@ -2372,7 +2369,7 @@ test('gridDistance', assert => {
     assert.end();
 });
 
-test('gridDistance - failure', assert => {
+test('gridDistance - failure', (assert) => {
     const origin = h3.latLngToCell(37.5, -122, 9);
     const origin10 = h3.latLngToCell(37.5, -122, 10);
     const edge = '1591ea6d6533ffff';
@@ -2396,7 +2393,7 @@ test('gridDistance - failure', assert => {
     assert.end();
 });
 
-test('gridPathCells', assert => {
+test('gridPathCells', (assert) => {
     for (let res = 0; res < 12; res++) {
         const origin = h3.latLngToCell(37.5, -122, res);
         const destination = h3.latLngToCell(25, -120, res);
@@ -2412,7 +2409,7 @@ test('gridPathCells', assert => {
     assert.end();
 });
 
-test('gridPathCells - failure', assert => {
+test('gridPathCells - failure', (assert) => {
     const origin = h3.latLngToCell(37.5, -122, 9);
     const origin10 = h3.latLngToCell(37.5, -122, 10);
 
@@ -2424,7 +2421,7 @@ test('gridPathCells - failure', assert => {
     assert.end();
 });
 
-test('cellToLocalIj / localIjToCell', assert => {
+test('cellToLocalIj / localIjToCell', (assert) => {
     const origin = '8828308281fffff';
     [
         [origin, {i: 392, j: 336}],
@@ -2449,7 +2446,7 @@ test('cellToLocalIj / localIjToCell', assert => {
     assert.end();
 });
 
-test('cellToLocalIj / localIjToCell - Pentagon', assert => {
+test('cellToLocalIj / localIjToCell - Pentagon', (assert) => {
     const origin = '811c3ffffffffff';
     [
         [origin, {i: 0, j: 0}],
@@ -2470,7 +2467,7 @@ test('cellToLocalIj / localIjToCell - Pentagon', assert => {
     assert.end();
 });
 
-test('cellToLocalIj - errors', assert => {
+test('cellToLocalIj - errors', (assert) => {
     assert.throws(
         () => h3.cellToLocalIj('832830fffffffff', '822837fffffffff'),
         {code: E_RES_MISMATCH},
@@ -2500,7 +2497,7 @@ test('cellToLocalIj - errors', assert => {
     assert.end();
 });
 
-test('localIjToCell - errors', assert => {
+test('localIjToCell - errors', (assert) => {
     assert.throws(
         () => h3.localIjToCell('8049fffffffffff', null),
         /Coordinates must be provided/,
@@ -2520,7 +2517,7 @@ test('localIjToCell - errors', assert => {
     assert.end();
 });
 
-test('getHexagonAreaAvg', assert => {
+test('getHexagonAreaAvg', (assert) => {
     let last = 1e14;
     for (let res = 0; res < 16; res++) {
         const result = h3.getHexagonAreaAvg(res, h3.UNITS.m2);
@@ -2540,7 +2537,7 @@ test('getHexagonAreaAvg', assert => {
     assert.end();
 });
 
-test('getHexagonAreaAvg - bad units', assert => {
+test('getHexagonAreaAvg - bad units', (assert) => {
     const res = 9;
     assert.throws(
         () => h3.getHexagonAreaAvg(res),
@@ -2566,7 +2563,7 @@ test('getHexagonAreaAvg - bad units', assert => {
     assert.end();
 });
 
-test('getHexagonAreaAvg - bad resolution', assert => {
+test('getHexagonAreaAvg - bad resolution', (assert) => {
     assert.throws(
         () => h3.getHexagonAreaAvg(42, h3.UNITS.m2),
         {code: E_RES_DOMAIN},
@@ -2582,7 +2579,7 @@ test('getHexagonAreaAvg - bad resolution', assert => {
     assert.end();
 });
 
-test('getHexagonEdgeLengthAvg', assert => {
+test('getHexagonEdgeLengthAvg', (assert) => {
     let last = 1e7;
     for (let res = 0; res < 16; res++) {
         const result = h3.getHexagonEdgeLengthAvg(res, h3.UNITS.m);
@@ -2602,7 +2599,7 @@ test('getHexagonEdgeLengthAvg', assert => {
     assert.end();
 });
 
-test('getHexagonEdgeLengthAvg - bad units', assert => {
+test('getHexagonEdgeLengthAvg - bad units', (assert) => {
     const res = 9;
     assert.throws(
         () => h3.getHexagonEdgeLengthAvg(res),
@@ -2628,7 +2625,7 @@ test('getHexagonEdgeLengthAvg - bad units', assert => {
     assert.end();
 });
 
-test('getHexagonEdgeLengthAvg - bad resolution', assert => {
+test('getHexagonEdgeLengthAvg - bad resolution', (assert) => {
     assert.throws(
         () => h3.getHexagonEdgeLengthAvg(42, h3.UNITS.m),
         {code: E_RES_DOMAIN},
@@ -2644,25 +2641,14 @@ test('getHexagonEdgeLengthAvg - bad resolution', assert => {
     assert.end();
 });
 
-test('cellArea', assert => {
+test('cellArea', (assert) => {
     // These values are slightly different from the comparable h3-java test,
     // but match within some reasonable threshold
     const expectedAreas = [
-        2562182.1629554993,
-        447684.20172018476,
-        65961.62242711011,
-        9228.87291900244,
-        1318.694490797148,
-        187.95935122814547,
-        26.87164354763051,
-        3.8408488470593176,
-        0.5486939641334774,
-        0.07838600808653977,
-        0.01119834222000042,
-        0.0015997771692175615,
-        0.00022853909314018362,
-        0.00003264850232866918,
-        0.000004664070325946983,
+        2562182.1629554993, 447684.20172018476, 65961.62242711011, 9228.87291900244,
+        1318.694490797148, 187.95935122814547, 26.87164354763051, 3.8408488470593176,
+        0.5486939641334774, 0.07838600808653977, 0.01119834222000042, 0.0015997771692175615,
+        0.00022853909314018362, 0.00003264850232866918, 0.000004664070325946983,
         6.662957600331753e-7
     ];
     for (let res = 0; res < 16; res++) {
@@ -2694,7 +2680,7 @@ test('cellArea', assert => {
     assert.end();
 });
 
-test('cellArea - bad units', assert => {
+test('cellArea - bad units', (assert) => {
     const h3Index = h3.latLngToCell(0, 0, 9);
     assert.throws(() => h3.cellArea(h3Index), {code: E_UNKNOWN_UNIT}, 'throws on missing unit');
     assert.throws(
@@ -2712,7 +2698,7 @@ test('cellArea - bad units', assert => {
     assert.end();
 });
 
-test('edgeLength', assert => {
+test('edgeLength', (assert) => {
     for (let res = 0; res < 16; res++) {
         const h3Index = h3.latLngToCell(0, 0, res);
         const edges = h3.originToDirectedEdges(h3Index);
@@ -2742,7 +2728,7 @@ test('edgeLength', assert => {
     assert.end();
 });
 
-test('edgeLength - bad units', assert => {
+test('edgeLength - bad units', (assert) => {
     const h3Index = h3.latLngToCell(0, 0, 9);
     const edge = h3.originToDirectedEdges(h3Index)[0];
     assert.throws(() => h3.edgeLength(edge), {code: E_UNKNOWN_UNIT}, 'throws on missing unit');
@@ -2761,7 +2747,7 @@ test('edgeLength - bad units', assert => {
     assert.end();
 });
 
-test('greatCircleDistance', assert => {
+test('greatCircleDistance', (assert) => {
     assert.ok(
         almostEqual(h3.greatCircleDistance([-10, 0], [10, 0], h3.UNITS.rads), h3.degsToRads(20)),
         'Got expected angular distance for latitude along the equator'
@@ -2784,7 +2770,7 @@ test('greatCircleDistance', assert => {
     assert.end();
 });
 
-test('greatCircleDistance - bad units', assert => {
+test('greatCircleDistance - bad units', (assert) => {
     assert.throws(
         () => h3.greatCircleDistance([0, 0], [0, 0]),
         {code: E_UNKNOWN_UNIT},
@@ -2811,39 +2797,25 @@ test('greatCircleDistance - bad units', assert => {
 
 // From https://h3geo.org/docs/core-library/restable
 const EXPECTED_NUM_CELLS = [
-    122,
-    842,
-    5882,
-    41162,
-    288122,
-    2016842,
-    14117882,
-    98825162,
-    691776122,
-    4842432842,
-    33897029882,
-    237279209162,
-    1660954464122,
-    11626681248842,
-    81386768741882,
-    569707381193162
+    122, 842, 5882, 41162, 288122, 2016842, 14117882, 98825162, 691776122, 4842432842, 33897029882,
+    237279209162, 1660954464122, 11626681248842, 81386768741882, 569707381193162
 ];
 
-test('getNumCells', assert => {
+test('getNumCells', (assert) => {
     for (let res = 0; res < 16; res++) {
         assert.equal(h3.getNumCells(res), EXPECTED_NUM_CELLS[res]);
     }
     assert.end();
 });
 
-test('getNumCells - bad resolution', assert => {
+test('getNumCells - bad resolution', (assert) => {
     assert.throws(() => h3.getNumCells(42), {code: E_RES_DOMAIN}, 'throws on invalid resolution');
     assert.throws(() => h3.getNumCells(), {code: E_RES_DOMAIN}, 'throws on invalid resolution');
 
     assert.end();
 });
 
-test('getRes0Cells', assert => {
+test('getRes0Cells', (assert) => {
     const indexes = h3.getRes0Cells();
     assert.equal(indexes.length, 122, 'Got expected count');
     assert.ok(indexes.every(h3.isValidCell), 'All indexes are valid');
@@ -2851,14 +2823,14 @@ test('getRes0Cells', assert => {
     assert.end();
 });
 
-test('getPentagons', assert => {
+test('getPentagons', (assert) => {
     for (let res = 0; res < 15; res++) {
         const indexes = h3.getPentagons(res);
         assert.equal(indexes.length, 12, 'Got expected count');
         assert.ok(indexes.every(h3.isValidCell), 'All indexes are valid');
         assert.ok(indexes.every(h3.isPentagon), 'All indexes are pentagons');
         assert.ok(
-            indexes.every(idx => h3.getResolution(idx) === res),
+            indexes.every((idx) => h3.getResolution(idx) === res),
             'All indexes have the right resolution'
         );
         assert.equal(new Set(indexes).size, indexes.length, 'All indexes are unique');
@@ -2866,13 +2838,13 @@ test('getPentagons', assert => {
     assert.end();
 });
 
-test('getPentagons - invalid', assert => {
+test('getPentagons - invalid', (assert) => {
     assert.throws(() => h3.getPentagons(), {code: E_RES_DOMAIN}, 'throws on invalid resolution');
     assert.throws(() => h3.getPentagons(42), {code: E_RES_DOMAIN}, 'throws on invalid resolution');
     assert.end();
 });
 
-test('cellToVertex - invalid', assert => {
+test('cellToVertex - invalid', (assert) => {
     assert.throws(
         () => h3.cellToVertex('823d6ffffffffff', -1),
         {code: E_DOMAIN},
@@ -2896,7 +2868,7 @@ test('cellToVertex - invalid', assert => {
     assert.end();
 });
 
-test('isValidVertex', assert => {
+test('isValidVertex', (assert) => {
     assert.equal(h3.isValidVertex('FFFFFFFFFFFFFFFF'), false, 'all 1 is not a vertex');
     assert.equal(h3.isValidVertex('0'), false, 'all 0 is not a vertex');
     assert.equal(h3.isValidVertex('823d6ffffffffff'), false, 'cell is not a vertex');
@@ -2904,7 +2876,7 @@ test('isValidVertex', assert => {
     assert.end();
 });
 
-test('cellToVertexes', assert => {
+test('cellToVertexes', (assert) => {
     const origin = '823d6ffffffffff';
     const verts = h3.cellToVertexes(origin);
     assert.equal(verts.length, 6, 'vertexes have expected length');
@@ -2916,7 +2888,7 @@ test('cellToVertexes', assert => {
     assert.end();
 });
 
-test('cellToVertexes pentagon', assert => {
+test('cellToVertexes pentagon', (assert) => {
     const origin = '823007fffffffff';
     const verts = h3.cellToVertexes(origin);
     assert.equal(verts.length, 5, 'vertexes have expected length');
@@ -2928,7 +2900,7 @@ test('cellToVertexes pentagon', assert => {
     assert.end();
 });
 
-test('cellToVertex', assert => {
+test('cellToVertex', (assert) => {
     const origin = '823d6ffffffffff';
     const verts = new Set();
     for (let i = 0; i < 6; i++) {
@@ -2940,7 +2912,7 @@ test('cellToVertex', assert => {
     assert.end();
 });
 
-test('vertexToLatLng', assert => {
+test('vertexToLatLng', (assert) => {
     const origin = '823d6ffffffffff';
     const bounds = h3.cellToBoundary(origin);
     for (let i = 0; i < 6; i++) {
@@ -2958,7 +2930,7 @@ test('vertexToLatLng', assert => {
     assert.end();
 });
 
-test('vertexToLatLng - invalid', assert => {
+test('vertexToLatLng - invalid', (assert) => {
     assert.throws(
         () => h3.vertexToLatLng('ffffffffffffffff'),
         {code: E_CELL_INVALID},

@@ -27,8 +27,8 @@ const BINDING_FUNCTIONS = fs
 // Exclude methods that don't make sense for the JS bindings
 const EXCLUDE_METHODS = ['h3ToString', 'stringToH3', 'describeH3Error'];
 
-test('implementsBindingFunctions', assert => {
-    BINDING_FUNCTIONS.forEach(fn => {
+test('implementsBindingFunctions', (assert) => {
+    BINDING_FUNCTIONS.forEach((fn) => {
         if (EXCLUDE_METHODS.indexOf(fn) < 0) {
             assert.equal(typeof h3core[fn], 'function', `Implements binding function ${fn}`);
         }

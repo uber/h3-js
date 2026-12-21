@@ -23,7 +23,7 @@ const LIBH3_PATH = path.join(__dirname, '../out/libh3.js');
 const ORIGINAL_DOCUMENT_REGEX = /if\(document.currentScript\)/;
 const PATCHED_DOCUMENT_REGEX = /if\(typeof document!=="undefined" && document.currentScript\)/;
 
-test('validateLIBH3HasDocumentUndefinedFix', assert => {
+test('validateLIBH3HasDocumentUndefinedFix', (assert) => {
     // Validate that the bundle does not contain a bug that prevents h3-js to be imported into webworkers and react native.
     // Problem was fixed in a later version of emscripten however there are significant performance regressions when upgrading.
     // See #163 and #117 for more details.
