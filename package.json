@@ -62,7 +62,7 @@
     "cover": "yarn rollup-test && nyc --clean --reporter=lcov --reporter=text node dist/test.js",
     "cover-view": "yarn rollup-test && nyc --clean --reporter=html node dist/test.js && open coverage/index.html",
     "benchmark-node": "yarn rollup-benchmark-node && node dist/benchmark.node.js",
-    "benchmark-browser": "yarn rollup-benchmark-browser && budo dist/benchmark.browser.js --open --title 'h3-js benchmarks'",
+    "benchmark-browser": "yarn rollup-benchmark-browser && (open benchmark/index.html || xdg-open benchmark/index.html)",
     "prepublishOnly": "yarn dist && git diff --exit-code",
     "prettier": "prettier --write --config .prettierrc 'lib/**/*.js' 'build/**/*.js' 'test/**/*.js'"
   },
@@ -73,7 +73,6 @@
   "devDependencies": {
     "@types/markdown-it": "14.2.0",
     "benchmark": "^2.1.4",
-    "budo": "^11.5.0",
     "eslint": "^10.17.0",
     "faucet": "0.0.4",
     "jsdoc": "^4.0.5",

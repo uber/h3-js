@@ -47,7 +47,7 @@ suite
         `;
         /* eslint-disable no-unused-vars */
         // Break up the message so that we can color it nicely
-        const [_, method, x, ops, errata] = String(event.target).match(/^(\w+)( x )([\d,]+)(.*)$/);
+        const [_, method, x, ops, errata] = String(event.target).match(/^(.+?)( x )([\d,]+)(.*)$/);
         result.innerHTML = `
             <span style="color: darkblue">${method}</span>
             ${x}
