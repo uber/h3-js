@@ -2418,6 +2418,11 @@ test('gridPathCells - failure', (assert) => {
         {code: E_RES_MISMATCH},
         'got expected error for different resolutions'
     );
+    assert.throws(
+        () => h3.gridPathCells('839f25fffffffff', '839d6dfffffffff'),
+        {code: E_FAILED},
+        'got expected error when the line cannot be calculated'
+    );
     assert.end();
 });
 
