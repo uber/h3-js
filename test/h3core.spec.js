@@ -675,6 +675,28 @@ test('gridRing', (assert) => {
     assert.end();
 });
 
+test('integer arguments - missing or not an integer', (assert) => {
+    const cell = '85283473fffffff';
+    const functions = {
+        gridDisk: (num) => h3.gridDisk(cell, num),
+        gridDiskDistances: (num) => h3.gridDiskDistances(cell, num),
+        gridRing: (num) => h3.gridRing(cell, num),
+        gridRingUnsafe: (num) => h3.gridRingUnsafe(cell, num),
+        cellToVertex: (num) => h3.cellToVertex(cell, num)
+    };
+    for (const [name, fn] of Object.entries(functions)) {
+        assert.doesNotThrow(() => fn(1), `${name} accepts 1`);
+        for (const num of [undefined, null, NaN, 1.5, '1']) {
+            assert.throws(
+                () => fn(num),
+                {code: E_DOMAIN},
+                `${name} throws for ${typeof num} ${num}`
+            );
+        }
+    }
+    assert.end();
+});
+
 test('gridRing - ring 2', (assert) => {
     const hexagons = h3.gridRing('8928308280fffff', 2);
     assert.equal(12, hexagons.length, 'got the expected number of hexagons for ring 1');
