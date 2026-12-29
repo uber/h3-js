@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file. This librar
 
 ## Unreleased
 
-## [4.6.0] - 2026-12-29
+## [4.6.0] - 2026-12-28
 ### Added
 - Added `edgeToVertexes` function.
 
