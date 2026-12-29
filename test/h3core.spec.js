@@ -336,16 +336,16 @@ test('resolution arguments - missing or not an integer', (assert) => {
     };
     // 2 ** 32 + 5 is 5 as a 32-bit integer
     const badResolutions = [undefined, null, NaN, 5.5, '5', 2 ** 32 + 5];
-    Object.keys(functions).forEach((name) => {
-        assert.doesNotThrow(() => functions[name](5), `${name} accepts 5`);
-        badResolutions.forEach((res) => {
+    for (const [name, fn] of Object.entries(functions)) {
+        assert.doesNotThrow(() => fn(5), `${name} accepts 5`);
+        for (const res of badResolutions) {
             assert.throws(
-                () => functions[name](res),
+                () => fn(res),
                 {code: E_RES_DOMAIN},
                 `${name} throws for ${typeof res} ${res}`
             );
-        });
-    });
+        }
+    }
     assert.end();
 });
 
