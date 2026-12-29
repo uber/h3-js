@@ -2881,6 +2881,17 @@ test('isValidVertex', (assert) => {
     assert.end();
 });
 
+test('edgeToVertexes', (assert) => {
+    const verts = h3.edgeToVertexes('115283473fffffff');
+    assert.equal(verts.length, 2, 'two vertexes returned');
+    assert.equal(verts[0], '255283463fffffff', 'first vertex matches');
+    assert.equal(verts[1], '22528340ffffffff', 'second vertex matches');
+
+    assert.throws(() => h3.edgeToVertexes('0'), {code: E_DIR_EDGE_INVALID}, 'invalid edge throws');
+
+    assert.end();
+});
+
 test('cellToVertexes', (assert) => {
     const origin = '823d6ffffffffff';
     const verts = h3.cellToVertexes(origin);

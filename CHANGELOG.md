@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file. This library adheres to a versioning policy described in [the README](./README.md#versioning). The public API of this library consists of the functions exported in [h3core.js](./lib/h3core.js).
 
 ## Unreleased
+
+## [4.6.0] - 2026-12-29
+### Added
+- Added `edgeToVertexes` function.
+
+### Changed
+- Updated the core library to `v4.6.0`
+
 ### Fixed
 - Fix native memory growth in repeated `polygonToCells` and `polygonToCellsExperimental` calls, and allocate the complete `cellsToMultiPolygon` output structure.
 - Reject H3 index strings whose value does not fit in 64 bits instead of silently truncating them.
