@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file. This librar
 - Prevent oversized `cellToChildren`, `uncompactCells`, `gridRing`, `gridRingUnsafe`, `gridPathCells`, `polygonToCells` and `polygonToCellsExperimental` calls from corrupting subsequent calls.
 - Throw for negative `childPos` values in `childPosToCell` instead of returning an unrelated child cell.
 - Throw from `gridPathCells` when the line cannot be calculated instead of returning cells that are not connected.
+- Throw when the ring size of `gridDisk`, `gridDiskDistances`, `gridRing` or `gridRingUnsafe` or the vertex number of `cellToVertex` is missing or not an integer, instead of converting it (e.g. `undefined` to 0).
 - Throw when the resolution passed to `latLngToCell`, `cellToParent`, `cellToChildren`, `cellToChildrenSize`, `cellToCenterChild`, `cellToChildPos` or `childPosToCell` is missing or not an integer, instead of converting it (e.g. `undefined` to 0).
 
 ## [4.5.0] - 2026-07-01
