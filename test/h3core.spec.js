@@ -323,6 +323,32 @@ test('latLngToCell - invalid lat/lng', (assert) => {
     assert.end();
 });
 
+test('resolution arguments - missing or not an integer', (assert) => {
+    const cell = '85283473fffffff';
+    const functions = {
+        latLngToCell: (res) => h3.latLngToCell(37.3615593, -122.0553238, res),
+        cellToParent: (res) => h3.cellToParent(cell, res),
+        cellToChildren: (res) => h3.cellToChildren(cell, res),
+        cellToChildrenSize: (res) => h3.cellToChildrenSize(cell, res),
+        cellToCenterChild: (res) => h3.cellToCenterChild(cell, res),
+        cellToChildPos: (res) => h3.cellToChildPos(cell, res),
+        childPosToCell: (res) => h3.childPosToCell(0, cell, res)
+    };
+    // 2 ** 32 + 5 is 5 as a 32-bit integer
+    const badResolutions = [undefined, null, NaN, 5.5, '5', 2 ** 32 + 5];
+    for (const [name, fn] of Object.entries(functions)) {
+        assert.doesNotThrow(() => fn(5), `${name} accepts 5`);
+        for (const res of badResolutions) {
+            assert.throws(
+                () => fn(res),
+                {code: E_RES_DOMAIN},
+                `${name} throws for ${typeof res} ${res}`
+            );
+        }
+    }
+    assert.end();
+});
+
 test('getResolution', (assert) => {
     assert.equal(h3.getResolution(), -1, 'Got an invalid resolution back with no query');
     for (let res = 0; res < 16; res++) {
