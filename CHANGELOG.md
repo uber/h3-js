@@ -10,6 +10,7 @@ All notable changes to this project will be documented in this file. This librar
 - Throw for negative `childPos` values in `childPosToCell` instead of returning an unrelated child cell.
 - Throw from `gridPathCells` when the line cannot be calculated instead of returning cells that are not connected.
 - Throw when the resolution passed to `latLngToCell`, `cellToParent`, `cellToChildren`, `cellToChildrenSize`, `cellToCenterChild`, `cellToChildPos` or `childPosToCell` is missing or not an integer, instead of converting it (e.g. `undefined` to 0).
+- Throw when a coordinate passed to `localIjToCell` is not a 32-bit integer, instead of converting it and returning an unrelated cell (e.g. `NaN` to 0).
 
 ## [4.5.0] - 2026-07-01
 ### Added

@@ -2528,6 +2528,26 @@ test('cellToLocalIj - errors', (assert) => {
     assert.end();
 });
 
+test('localIjToCell - coordinates are 32-bit integers', (assert) => {
+    const origin = '85283473fffffff';
+    const {i, j} = h3.cellToLocalIj(origin, '8528344ffffffff');
+    assert.equal(h3.localIjToCell(origin, {i, j}), '8528344ffffffff', 'Integers are accepted');
+
+    for (const bad of [NaN, Infinity, -Infinity, 0.5, 2 ** 31, 2 ** 32, -(2 ** 32)]) {
+        assert.throws(
+            () => h3.localIjToCell(origin, {i: i + bad, j}),
+            {code: E_DOMAIN},
+            `Throws for i + ${bad}`
+        );
+        assert.throws(
+            () => h3.localIjToCell(origin, {i, j: j + bad}),
+            {code: E_DOMAIN},
+            `Throws for j + ${bad}`
+        );
+    }
+    assert.end();
+});
+
 test('localIjToCell - errors', (assert) => {
     assert.throws(
         () => h3.localIjToCell('8049fffffffffff', null),
